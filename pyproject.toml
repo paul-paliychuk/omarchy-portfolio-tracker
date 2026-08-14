@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omarchy-portfolio-tracker"
+version = "0.1.0"
+description = "Local-first, multi-account portfolio engine and Omarchy bar plugin"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Paul Paliychuk" }]
+dependencies = []
+
+[project.scripts]
+portfolio = "portfolio_tracker.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["portfolio_tracker*"]

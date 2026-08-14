@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.paul-paliychuk.portfolio-tracker",
+  "name": "Portfolio Tracker",
+  "version": "0.1.0",
+  "author": "Paul Paliychuk and contributors",
+  "license": "MIT",
+  "description": "A local-first, multi-account investment dashboard for the Omarchy bar.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Portfolio Tracker",
+    "description": "Track daily and total performance across multiple investment accounts.",
+    "category": "Finance",
+    "aliases": [
+      "stocks",
+      "investing",
+      "portfolio",
+      "performance"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "privacyMode": false,
+      "showAccountName": false,
+      "defaultRange": "1M"
+    },
+    "schema": [
+      {
+        "key": "privacyMode",
+        "type": "boolean",
+        "label": "Hide monetary values",
+        "defaultValue": false
+      },
+      {
+        "key": "showAccountName",
+        "type": "boolean",
+        "label": "Show selected account in bar",
+        "defaultValue": false
+      },
+      {
+        "key": "defaultRange",
+        "type": "enum",
+        "label": "Default chart range",
+        "options": ["1D", "1W", "1M", "3M", "1Y", "ALL"],
+        "defaultValue": "1M",
+        "description": "The range selected when the Portfolio Tracker loads."
+      }
+    ]
+  }
+}

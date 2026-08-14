@@ -1,0 +1,4 @@
+interface:
+  display_name: "Portfolio Tracker"
+  short_description: "Manage accounts, holdings, prices, and returns"
+  default_prompt: "Use $manage-portfolio to update or summarize my investment portfolio."
