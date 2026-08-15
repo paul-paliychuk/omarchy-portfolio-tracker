@@ -6,9 +6,6 @@ and an optional open-format Agent Skill for conversational updates.
 
 ![Portfolio Tracker with synthetic demo data](preview.png)
 
-The screenshot is from the running Omarchy widget using an isolated synthetic
-portfolio; it does not contain maintainer account data.
-
 ## Features
 
 - Combined and per-account views
