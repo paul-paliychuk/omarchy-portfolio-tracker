@@ -18,7 +18,7 @@ Panel {
   property var snapshot: null
   property var scopes: []
   property int selectedIndex: 0
-  property string selectedRange: "1D"
+  property string selectedRange: "1M"
   property string statusMessage: "Waiting for portfolio data"
   property bool refreshing: false
   readonly property var rangeOptions: ["1D", "1W", "1M", "3M", "1Y", "ALL"]
@@ -174,8 +174,8 @@ Panel {
   }
 
   Component.onCompleted: {
-    var configuredRange = settings && settings.defaultRange ? String(settings.defaultRange) : "1D"
-    selectedRange = rangeOptions.indexOf(configuredRange) >= 0 ? configuredRange : "1D"
+    var configuredRange = settings && settings.defaultRange ? String(settings.defaultRange) : "1M"
+    selectedRange = rangeOptions.indexOf(configuredRange) >= 0 ? configuredRange : "1M"
     reload()
   }
   onOpenedChanged: if (opened) reload()
@@ -772,24 +772,13 @@ Panel {
       context.lineWidth = 3
       context.lineCap = "round"
       context.lineJoin = "round"
-      for (var j = 1; j < coordinates.length; j++) {
-        context.strokeStyle = values[j] >= values[j - 1] ? root.gainColor : root.lossColor
-        context.beginPath()
-        context.moveTo(coordinates[j - 1].x, coordinates[j - 1].y)
-        context.lineTo(coordinates[j].x, coordinates[j].y)
-        context.stroke()
+      context.strokeStyle = lineColor
+      context.beginPath()
+      for (var j = 0; j < coordinates.length; j++) {
+        if (j === 0) context.moveTo(coordinates[j].x, coordinates[j].y)
+        else context.lineTo(coordinates[j].x, coordinates[j].y)
       }
-
-      var markers = coordinates.length <= 40 ? coordinates : [coordinates[0], coordinates[coordinates.length - 1]]
-      for (var marker = 0; marker < markers.length; marker++) {
-        var markerIndex = coordinates.length <= 40 ? marker : (marker === 0 ? 0 : coordinates.length - 1)
-        context.fillStyle = markerIndex === 0
-          ? lineColor
-          : (values[markerIndex] >= values[markerIndex - 1] ? root.gainColor : root.lossColor)
-        context.beginPath()
-        context.arc(markers[marker].x, markers[marker].y, 3.5, 0, Math.PI * 2)
-        context.fill()
-      }
+      context.stroke()
 
       if (hoveredIndex >= 0 && hoveredIndex < coordinates.length) {
         var hovered = coordinates[hoveredIndex]

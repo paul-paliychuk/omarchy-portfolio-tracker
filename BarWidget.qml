@@ -100,6 +100,7 @@ BarWidget {
     Row {
       id: pillRow
       anchors.centerIn: parent
+      anchors.verticalCenterOffset: Style.space(1)
       spacing: Style.space(5)
 
       Text {
