@@ -561,7 +561,7 @@ Panel {
             text: root.privacyMode
               ? "Privacy mode · amounts and account names hidden"
               : ((root.snapshot && root.snapshot.historySource && root.snapshot.historySource.provider === "yahoo")
-                  ? "Yahoo Finance · unofficial · values in " + root.reportCurrency
+                  ? "Yahoo Finance · values in " + root.reportCurrency
                   : "Local/custom data · values in " + root.reportCurrency)
             color: root.dim
             font.family: root.fontFamily
