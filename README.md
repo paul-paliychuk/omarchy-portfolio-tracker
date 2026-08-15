@@ -1,8 +1,10 @@
 # Portfolio Tracker for Omarchy
 
-A local-first, multi-account investment dashboard for the Omarchy Quattro bar.
-It includes a Python ledger, automatic quote and FX refreshes, historical charts,
-and an optional open-format Agent Skill for conversational updates.
+Portfolio Tracker is a top-bar widget for Omarchy Quattro. It shows portfolio
+performance directly in the desktop bar; clicking it opens a detailed,
+multi-account dashboard with historical charts. A local Python ledger handles
+transactions, automatic quote and FX refreshes, and optional agent-assisted
+updates through an open-format Agent Skill.
 
 ![Portfolio Tracker with synthetic demo data](preview.png)
 
