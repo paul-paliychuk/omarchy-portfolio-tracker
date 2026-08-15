@@ -17,11 +17,14 @@ BarWidget {
   readonly property bool privacyMode: setting("privacyMode", false) === true
   readonly property bool opened: panel ? panel.opened === true : false
   readonly property bool popoutSwitchClosing: panel ? panel.popoutSwitchClosing === true : false
-  readonly property real openPanelIndicatorWidth: pill.implicitWidth
-  readonly property real openPanelIndicatorHeight: Math.max(Style.space(10), Math.round(Style.bar.iconSlot * 0.55))
+  // The pill itself communicates the open state; suppress the bar host's
+  // additional underline so the two treatments do not stack.
+  readonly property real openPanelIndicatorWidth: 0.01
+  readonly property real openPanelIndicatorHeight: 0.01
+  readonly property real pillHeight: Style.space(20)
 
   implicitWidth: pill.implicitWidth
-  implicitHeight: pill.implicitHeight
+  implicitHeight: root.bar ? root.bar.barSize : Style.space(26)
 
   function alpha(color, opacity) {
     return Qt.rgba(color.r, color.g, color.b, opacity)
@@ -81,14 +84,16 @@ BarWidget {
 
   Rectangle {
     id: pill
+    anchors.verticalCenter: parent.verticalCenter
     width: implicitWidth
     height: implicitHeight
     implicitWidth: root.vertical ? (root.bar ? root.bar.barSize : Style.bar.iconSlot) : pillRow.implicitWidth + Style.space(14)
-    implicitHeight: root.bar ? root.bar.barSize : Style.space(26)
+    implicitHeight: root.vertical
+      ? (root.bar ? root.bar.barSize : Style.space(26))
+      : root.pillHeight
     radius: height / 2
     color: root.alpha(root.trendColor, pillMouse.containsMouse || root.opened ? 0.24 : 0.13)
-    border.width: root.opened ? 1 : 0
-    border.color: root.alpha(root.trendColor, 0.75)
+    border.width: 0
 
     Behavior on color { ColorAnimation { duration: 160 } }
 
